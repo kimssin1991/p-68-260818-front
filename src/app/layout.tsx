@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,11 +22,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
        <body className="min-h-full flex flex-col">
-        <h1>layout header</h1>
-        {children}
+        <header> 
+          <nav className="flex gap-4">
+            <Link href="/">메인</Link>
+            <Link href="/posts">글 목록</Link>
+        </nav>
+        </header>
+        <main>{children}</main>
+        <footer>푸터</footer>
         </body>
     </html>
   );
