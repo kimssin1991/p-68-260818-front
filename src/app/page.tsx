@@ -1,7 +1,5 @@
-import Image from "next/image";
+"use client";
 
 export default function Home() {
-  return (
-      <div>시녕하이루</div>
-  );
+  return <span>Hello World</span>;
 }
